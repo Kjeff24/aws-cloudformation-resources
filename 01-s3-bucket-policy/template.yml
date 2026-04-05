@@ -1,0 +1,75 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Basic CloudFormation practice template covering parameters, mappings, conditions, and outputs.
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - test
+      - prod
+    Description: Deployment environment name.
+  BucketNamePrefix:
+    Type: String
+    Default: cf-practice
+    Description: Prefix used for the S3 bucket name.
+  EnableVersioning:
+    Type: String
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Whether to enable versioning on the bucket.
+
+Mappings:
+  EnvironmentMap:
+    dev:
+      InstanceType: t3.micro
+    test:
+      InstanceType: t3.micro
+    prod:
+      InstanceType: t3.small
+
+Conditions:
+  VersioningEnabled: !Equals [!Ref EnableVersioning, 'true']
+  IsProd: !Equals [!Ref EnvironmentName, prod]
+
+Resources:
+  PracticeBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${BucketNamePrefix}-${EnvironmentName}-${AWS::AccountId}-${AWS::Region}'
+      VersioningConfiguration:
+        Status: !If [VersioningEnabled, Enabled, Suspended]
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+        - Key: Purpose
+          Value: CloudFormationPractice
+
+  PracticeBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PracticeBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowReadFromAccount
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root'
+            Action:
+              - s3:GetObject
+            Resource: !Sub '${PracticeBucket.Arn}/*'
+
+Outputs:
+  BucketName:
+    Description: Name of the created bucket.
+    Value: !Ref PracticeBucket
+  BucketArn:
+    Description: ARN of the created bucket.
+    Value: !GetAtt PracticeBucket.Arn
+  SelectedInstanceType:
+    Description: Example mapping lookup for the environment.
+    Value: !FindInMap [EnvironmentMap, !Ref EnvironmentName, InstanceType]
