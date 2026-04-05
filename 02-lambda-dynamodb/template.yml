@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Lambda and DynamoDB practice template for IAM, environment variables, and basic event-driven storage.
+
+Parameters:
+  FunctionName:
+    Type: String
+    Default: practice-writer
+  TableName:
+    Type: String
+    Default: practice-items
+  Runtime:
+    Type: String
+    Default: python3.12
+    AllowedValues:
+      - python3.12
+      - nodejs20.x
+
+Resources:
+  PracticeTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Ref TableName
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: DynamoWriteAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:GetItem
+                Resource: !GetAtt PracticeTable.Arn
+
+  PracticeFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Ref FunctionName
+      Runtime: !Ref Runtime
+      Handler: index.handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Timeout: 10
+      MemorySize: 128
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref PracticeTable
+      Code:
+        ZipFile: |
+          import json
+          import os
+
+          def handler(event, context):
+              table_name = os.environ.get('TABLE_NAME', 'unknown')
+              body = {
+                  'message': 'Hello from CloudFormation practice',
+                  'tableName': table_name,
+                  'input': event,
+              }
+              return {
+                  'statusCode': 200,
+                  'headers': {'Content-Type': 'application/json'},
+                  'body': json.dumps(body),
+              }
+
+Outputs:
+  FunctionArn:
+    Value: !GetAtt PracticeFunction.Arn
+  TableName:
+    Value: !Ref PracticeTable
+  TableArn:
+    Value: !GetAtt PracticeTable.Arn
