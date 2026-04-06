@@ -1,104 +1,154 @@
-# CloudFormation Practice Kit
 
-This workspace is a study guide for AWS CloudFormation aimed at AWS Developer Associate preparation. It is organized into small scenarios so you can learn one concept at a time and connect the template syntax to what happens in AWS.
+# CloudFormation Learning Guide
 
-## How To Study
+A hands-on guide for learning AWS CloudFormation. Each scenario focuses on a specific set of AWS resources so you can understand how templates are structured and how CloudFormation manages the lifecycle of your infrastructure.
 
-1. Read the concept explanation in the scenario README.
-2. Open the matching `template.yml` file and identify the sections: `Parameters`, `Mappings`, `Conditions`, `Resources`, and `Outputs`.
-3. Change one thing at a time, then deploy the stack in a sandbox account.
-4. Observe how CloudFormation behaves during create, update, and delete operations.
-5. Repeat the same scenario with different parameter values so you can see how templates become reusable.
+## How To Use This Guide
 
-## Template Structure You Should Know
+1. Read the README in the scenario folder to understand what is being built.
+2. Open the `template.yml` and read through each section before deploying.
+3. Deploy the stack using the commands below.
+4. Explore the created resources in the AWS Console or CLI.
+5. Try changing a parameter value and update the stack to see how CloudFormation handles changes.
+6. Destroy the stack when you are done to avoid unnecessary charges.
+
+## Template Structure
 
 ### Parameters
 
-Parameters make a template reusable. Instead of hardcoding values like an environment name, runtime, or bucket prefix, you can pass them in at deploy time.
+Parameters make a template reusable. Instead of hardcoding values like an environment name or bucket prefix, you pass them in at deploy time.
 
-Use parameters when:
-
-- The same template should work in dev, test, and prod.
-- You want the person deploying the stack to choose a value.
-- You need to enforce allowed values or patterns.
-
-In the exam, parameters are often the answer when a template should be flexible without changing the template code.
+```yaml
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - prod
+```
 
 ### Mappings
 
-Mappings are static lookup tables inside the template. They let you return one value based on another value, such as a different instance type for each environment.
+Mappings are static lookup tables inside the template. They return a value based on a key, such as a different instance type per environment.
 
-Use mappings when:
-
-- You need a fixed set of environment-specific values.
-- The value depends on region, environment, or account type.
-- You do not want the user to type the value manually.
-
-Mappings are common for choosing sizes, AMIs, or region-specific settings.
+```yaml
+Mappings:
+  EnvironmentMap:
+    dev:
+      InstanceType: t3.micro
+    prod:
+      InstanceType: t3.small
+```
 
 ### Conditions
 
-Conditions let a template create or configure resources only when a rule is true. They are useful for optional features and environment-specific behavior.
+Conditions control whether a resource or property is included based on a rule.
 
-Use conditions when:
-
-- A resource should exist only in prod.
-- A property should be set only when a feature is enabled.
-- You want one template to support multiple deployment modes.
+```yaml
+Conditions:
+  IsProd: !Equals [!Ref EnvironmentName, prod]
+```
 
 ### Resources
 
-Resources are the actual AWS objects CloudFormation creates, such as S3 buckets, Lambda functions, IAM roles, and API Gateway methods.
-
-For exam prep, pay attention to:
-
-- Which resource depends on another resource.
-- Which properties are mutable versus replacements.
-- Which resources need IAM permissions.
+Resources are the AWS objects CloudFormation creates and manages — S3 buckets, Lambda functions, IAM roles, API Gateway endpoints, and more.
 
 ### Outputs
 
-Outputs export useful values from a stack, such as a bucket name, function ARN, or API URL.
+Outputs expose useful values after a stack is deployed, such as a bucket name, function ARN, or API URL.
 
-Use outputs when:
-
-- You want to confirm the deployment result.
-- Another stack or person needs a reference value.
-- You want to expose a connection point between templates.
+```yaml
+Outputs:
+  BucketName:
+    Value: !Ref MyBucket
+```
 
 ### Intrinsic Functions
 
-Intrinsic functions are built-in CloudFormation functions for referencing values and constructing strings.
-
-Important ones for the exam:
-
-- `Ref` returns a parameter value or resource identifier.
-- `Fn::GetAtt` returns an attribute from a resource, such as an ARN.
-- `Fn::Sub` performs string substitution.
-- `Fn::Join` concatenates values into a string.
-- `Fn::FindInMap` looks up a value in a mapping.
-- `Fn::If` chooses between two values based on a condition.
+| Function | What it does |
+|---|---|
+| `!Ref` | Returns a parameter value or resource identifier |
+| `!GetAtt` | Returns an attribute from a resource (e.g. ARN) |
+| `!Sub` | Substitutes variables into a string |
+| `!Join` | Concatenates a list of values into a string |
+| `!FindInMap` | Looks up a value from a mapping |
+| `!If` | Returns one of two values based on a condition |
 
 ### Pseudo Parameters
 
-Pseudo parameters are built-in AWS values like `AWS::Region`, `AWS::AccountId`, and `AWS::StackName`.
+Built-in AWS values you can use anywhere in a template without declaring them.
 
-They are useful when you want a template to adapt automatically to the account and region where it is deployed.
+| Pseudo Parameter | Value |
+|---|---|
+| `AWS::AccountId` | The AWS account ID |
+| `AWS::Region` | The region the stack is deployed in |
+| `AWS::StackName` | The name of the current stack |
 
-## Scenario Guide
+---
 
-- [01-s3-bucket-policy](01-s3-bucket-policy) teaches the core template sections and the most common intrinsic functions.
-- [02-lambda-dynamodb](02-lambda-dynamodb) shows IAM roles, environment variables, and a simple serverless data pattern.
-- [03-api-gateway-lambda](03-api-gateway-lambda) shows how API Gateway invokes Lambda through permissions and integration configuration.
+## Deploying a Stack
 
-## Exam Tips
+**Create a new stack:**
 
-- Read the question carefully for words like reusable, optional, environment-specific, or least privilege. Those terms usually map to parameters, conditions, mappings, or IAM.
-- If you need one template to support multiple environments, look for parameterization instead of hardcoding.
-- If a resource must exist only sometimes, a condition is usually the right tool.
-- If the question asks for a value from another resource, think `Ref` or `Fn::GetAtt`.
-- If the question asks for a simple API or Lambda setup, focus on permissions and dependencies, not just the resource types.
+```bash
+aws cloudformation deploy \
+  --template-file template.yml \
+  --stack-name <stack-name> \
+  --capabilities CAPABILITY_NAMED_IAM
+```
 
-## Safety Note
+**Pass parameter overrides:**
 
-These templates are intentionally small. If you deploy them, use a dedicated test account or sandbox and remove resources when finished to avoid charges.
+```bash
+aws cloudformation deploy \
+  --template-file template.yml \
+  --stack-name <stack-name> \
+  --capabilities CAPABILITY_NAMED_IAM \
+  --parameter-overrides EnvironmentName=prod EnableVersioning=true
+```
+
+**Check stack status:**
+
+```bash
+aws cloudformation describe-stacks --stack-name <stack-name>
+```
+
+**View stack events (useful for debugging):**
+
+```bash
+aws cloudformation describe-stack-events --stack-name <stack-name>
+```
+
+---
+
+## Destroying a Stack
+
+**Delete a stack:**
+
+```bash
+aws cloudformation delete-stack --stack-name <stack-name>
+```
+
+**Watch deletion progress:**
+
+```bash
+aws cloudformation wait stack-delete-complete --stack-name <stack-name>
+```
+
+> **Note:** If a stack has an S3 bucket with objects in it, deletion will fail. Empty the bucket first before deleting the stack.
+>
+> ```bash
+> aws s3 rm s3://<bucket-name> --recursive
+> aws cloudformation delete-stack --stack-name <stack-name>
+> ```
+
+---
+
+## Scenarios
+
+| Scenario | Resources |
+|---|---|
+| [01-s3-bucket-policy](01-s3-bucket-policy) | S3 Bucket, Bucket Policy |
+| [02-lambda-dynamodb](02-lambda-dynamodb) | Lambda Function, DynamoDB Table, IAM Role |
+| [03-api-gateway-lambda](03-api-gateway-lambda) | API Gateway, Lambda Function, IAM Permission |
