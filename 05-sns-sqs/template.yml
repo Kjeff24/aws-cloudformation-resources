@@ -14,12 +14,30 @@ Parameters:
     Type: String
     Default: practice-topic
     Description: Name of the SNS topic.
+  QueueName:
+    Type: String
+    Default: practice-queue
+    Description: Name of the SQS queue.
+  MessageRetentionSeconds:
+    Type: Number
+    Default: 345600
+    Description: How long messages are retained in the queue (in seconds). Default is 4 days.
 
 Resources:
   SNSTopic:
     Type: AWS::SNS::Topic
     Properties:
       TopicName: !Sub '${TopicName}-${EnvironmentName}'
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  SQSQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${QueueName}-${EnvironmentName}'
+      MessageRetentionPeriod: !Ref MessageRetentionSeconds
+      VisibilityTimeout: 30
       Tags:
         - Key: Environment
           Value: !Ref EnvironmentName
