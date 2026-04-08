@@ -73,3 +73,13 @@ Outputs:
     Value: !Ref SNSTopic
     Export:
       Name: !Sub '${AWS::StackName}-SNSTopicArn'
+  SQSQueueUrl:
+    Description: URL of the SQS queue.
+    Value: !Ref SQSQueue
+    Export:
+      Name: !Sub '${AWS::StackName}-SQSQueueUrl'
+  SQSQueueArn:
+    Description: ARN of the SQS queue.
+    Value: !GetAtt SQSQueue.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-SQSQueueArn'
