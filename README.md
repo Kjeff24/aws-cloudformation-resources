@@ -152,3 +152,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [01-s3-bucket-policy](01-s3-bucket-policy) | S3 Bucket, Bucket Policy |
 | [02-lambda-dynamodb](02-lambda-dynamodb) | Lambda Function, DynamoDB Table, IAM Role |
 | [03-api-gateway-lambda](03-api-gateway-lambda) | API Gateway, Lambda Function, IAM Permission |
+| [04-vpc-subnets-security-groups](04-vpc-subnets-security-groups) | VPC, Subnets, Internet Gateway, Route Tables, Security Groups |
