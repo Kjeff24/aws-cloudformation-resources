@@ -154,3 +154,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [03-api-gateway-lambda](03-api-gateway-lambda) | API Gateway, Lambda Function, IAM Permission |
 | [04-vpc-subnets-security-groups](04-vpc-subnets-security-groups) | VPC, Subnets, Internet Gateway, Route Tables, Security Groups |
 | [05-sns-sqs](05-sns-sqs) | SNS Topic, SQS Queue, Queue Policy, Subscription |
+| [06-eventbridge-lambda](06-eventbridge-lambda) | EventBridge Rule, Lambda Function, IAM Role, Lambda Permission |
