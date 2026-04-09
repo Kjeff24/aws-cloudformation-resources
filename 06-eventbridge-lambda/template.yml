@@ -76,6 +76,14 @@ Resources:
         - Id: LambdaFunctionTarget
           Arn: !GetAtt LambdaFunction.Arn
 
+  LambdaInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt LambdaFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt EventBridgeRule.Arn
+
 Outputs:
   LambdaExecutionRoleArn:
     Description: ARN of the Lambda execution role.
