@@ -14,6 +14,14 @@ Parameters:
     Type: String
     Default: eventbridge-handler
     Description: Name of the Lambda function.
+  Runtime:
+    Type: String
+    Default: python3.12
+    AllowedValues:
+      - python3.12
+      - python3.11
+      - nodejs20.x
+    Description: Lambda runtime.
 
 Resources:
   LambdaExecutionRole:
@@ -29,6 +37,26 @@ Resources:
             Action: sts:AssumeRole
       ManagedPolicyArns:
         - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  LambdaFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${FunctionName}-${EnvironmentName}'
+      Runtime: !Ref Runtime
+      Handler: index.handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Code:
+        ZipFile: |
+          import json
+          def handler(event, context):
+              print(json.dumps(event))
+              return {'statusCode': 200}
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref EnvironmentName
       Tags:
         - Key: Environment
           Value: !Ref EnvironmentName
