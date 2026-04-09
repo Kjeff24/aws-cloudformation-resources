@@ -88,3 +88,13 @@ Outputs:
   LambdaExecutionRoleArn:
     Description: ARN of the Lambda execution role.
     Value: !GetAtt LambdaExecutionRole.Arn
+  LambdaFunctionArn:
+    Description: ARN of the Lambda function.
+    Value: !GetAtt LambdaFunction.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-LambdaFunctionArn'
+  EventBridgeRuleArn:
+    Description: ARN of the EventBridge rule.
+    Value: !GetAtt EventBridgeRule.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-EventBridgeRuleArn'
