@@ -22,6 +22,10 @@ Parameters:
       - python3.11
       - nodejs20.x
     Description: Lambda runtime.
+  ScheduleExpression:
+    Type: String
+    Default: rate(1 hour)
+    Description: EventBridge schedule expression. Use rate() or cron() syntax.
 
 Resources:
   LambdaExecutionRole:
@@ -60,6 +64,17 @@ Resources:
       Tags:
         - Key: Environment
           Value: !Ref EnvironmentName
+
+  EventBridgeRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub '${FunctionName}-${EnvironmentName}-rule'
+      Description: Triggers the Lambda function on the configured schedule.
+      ScheduleExpression: !Ref ScheduleExpression
+      State: ENABLED
+      Targets:
+        - Id: LambdaFunctionTarget
+          Arn: !GetAtt LambdaFunction.Arn
 
 Outputs:
   LambdaExecutionRoleArn:
