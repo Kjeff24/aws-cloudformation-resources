@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: S3 bucket for static website hosting fronted by a CloudFront distribution.
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - test
+      - prod
+    Description: Deployment environment name.
+  BucketNamePrefix:
+    Type: String
+    Default: cf-static-site
+    Description: Prefix for the S3 bucket name.
+
+Resources:
+  StaticSiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${BucketNamePrefix}-${EnvironmentName}-${AWS::AccountId}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+Outputs:
+  BucketName:
+    Description: Name of the static site S3 bucket.
+    Value: !Ref StaticSiteBucket
+  BucketArn:
+    Description: ARN of the static site S3 bucket.
+    Value: !GetAtt StaticSiteBucket.Arn
