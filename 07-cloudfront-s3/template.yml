@@ -92,3 +92,13 @@ Outputs:
   BucketArn:
     Description: ARN of the static site S3 bucket.
     Value: !GetAtt StaticSiteBucket.Arn
+  CloudFrontDistributionId:
+    Description: ID of the CloudFront distribution.
+    Value: !Ref CloudFrontDistribution
+    Export:
+      Name: !Sub '${AWS::StackName}-DistributionId'
+  CloudFrontDomainName:
+    Description: Domain name of the CloudFront distribution.
+    Value: !GetAtt CloudFrontDistribution.DomainName
+    Export:
+      Name: !Sub '${AWS::StackName}-DomainName'
