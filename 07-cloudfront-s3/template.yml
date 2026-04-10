@@ -29,6 +29,15 @@ Resources:
         - Key: Environment
           Value: !Ref EnvironmentName
 
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${BucketNamePrefix}-${EnvironmentName}-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
 Outputs:
   BucketName:
     Description: Name of the static site S3 bucket.
