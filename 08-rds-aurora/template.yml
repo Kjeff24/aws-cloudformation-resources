@@ -16,6 +16,18 @@ Parameters:
   PrivateSubnet2Id:
     Type: AWS::EC2::Subnet::Id
     Description: ID of the second private subnet for the Aurora cluster.
+  VpcSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Security group ID to attach to the Aurora cluster.
+  DBMasterUsername:
+    Type: String
+    Default: admin
+    Description: Master username for the Aurora cluster.
+  DBMasterPassword:
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    Description: Master password for the Aurora cluster. Must be at least 8 characters.
 
 Resources:
   DBSubnetGroup:
@@ -38,6 +50,24 @@ Resources:
         time_zone: UTC
         character_set_server: utf8mb4
         collation_server: utf8mb4_unicode_ci
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  AuroraCluster:
+    Type: AWS::RDS::DBCluster
+    Properties:
+      Engine: aurora-mysql
+      EngineVersion: '8.0.mysql_aurora.3.04.0'
+      DBClusterIdentifier: !Sub '${EnvironmentName}-aurora-cluster'
+      MasterUsername: !Ref DBMasterUsername
+      MasterUserPassword: !Ref DBMasterPassword
+      DBSubnetGroupName: !Ref DBSubnetGroup
+      DBClusterParameterGroupName: !Ref DBClusterParameterGroup
+      VpcSecurityGroupIds:
+        - !Ref VpcSecurityGroupId
+      StorageEncrypted: true
+      DeletionProtection: false
       Tags:
         - Key: Environment
           Value: !Ref EnvironmentName
