@@ -28,6 +28,14 @@ Parameters:
     NoEcho: true
     MinLength: 8
     Description: Master password for the Aurora cluster. Must be at least 8 characters.
+  DBInstanceClass:
+    Type: String
+    Default: db.t3.medium
+    AllowedValues:
+      - db.t3.medium
+      - db.r6g.large
+      - db.r6g.xlarge
+    Description: Instance class for the Aurora DB instance.
 
 Resources:
   DBSubnetGroup:
@@ -68,6 +76,18 @@ Resources:
         - !Ref VpcSecurityGroupId
       StorageEncrypted: true
       DeletionProtection: false
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  AuroraInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: !Sub '${EnvironmentName}-aurora-instance-1'
+      DBClusterIdentifier: !Ref AuroraCluster
+      DBInstanceClass: !Ref DBInstanceClass
+      Engine: aurora-mysql
+      PubliclyAccessible: false
       Tags:
         - Key: Environment
           Value: !Ref EnvironmentName
