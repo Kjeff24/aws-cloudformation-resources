@@ -156,3 +156,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [05-sns-sqs](05-sns-sqs) | SNS Topic, SQS Queue, Queue Policy, Subscription |
 | [06-eventbridge-lambda](06-eventbridge-lambda) | EventBridge Rule, Lambda Function, IAM Role, Lambda Permission |
 | [07-cloudfront-s3](07-cloudfront-s3) | S3 Bucket, Bucket Policy, CloudFront Distribution, Origin Access Control |
+| [08-rds-aurora](08-rds-aurora) | Aurora Cluster, DB Instance, Subnet Group, Parameter Group |
