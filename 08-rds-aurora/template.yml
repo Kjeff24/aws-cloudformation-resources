@@ -96,3 +96,16 @@ Outputs:
   DBSubnetGroupName:
     Description: Name of the DB subnet group.
     Value: !Ref DBSubnetGroup
+  ClusterEndpoint:
+    Description: Writer endpoint of the Aurora cluster.
+    Value: !GetAtt AuroraCluster.Endpoint.Address
+    Export:
+      Name: !Sub '${AWS::StackName}-ClusterEndpoint'
+  ReaderEndpoint:
+    Description: Reader endpoint of the Aurora cluster.
+    Value: !GetAtt AuroraCluster.ReadEndpoint.Address
+    Export:
+      Name: !Sub '${AWS::StackName}-ReaderEndpoint'
+  ClusterPort:
+    Description: Port the Aurora cluster listens on.
+    Value: !GetAtt AuroraCluster.Endpoint.Port
