@@ -29,6 +29,19 @@ Resources:
         - Key: Environment
           Value: !Ref EnvironmentName
 
+  DBClusterParameterGroup:
+    Type: AWS::RDS::DBClusterParameterGroup
+    Properties:
+      Description: Parameter group for Aurora MySQL 8.0 cluster.
+      Family: aurora-mysql8.0
+      Parameters:
+        time_zone: UTC
+        character_set_server: utf8mb4
+        collation_server: utf8mb4_unicode_ci
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
 Outputs:
   DBSubnetGroupName:
     Description: Name of the DB subnet group.
