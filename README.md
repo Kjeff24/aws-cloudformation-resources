@@ -157,3 +157,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [06-eventbridge-lambda](06-eventbridge-lambda) | EventBridge Rule, Lambda Function, IAM Role, Lambda Permission |
 | [07-cloudfront-s3](07-cloudfront-s3) | S3 Bucket, Bucket Policy, CloudFront Distribution, Origin Access Control |
 | [08-rds-aurora](08-rds-aurora) | Aurora Cluster, DB Instance, Subnet Group, Parameter Group |
+| [09-cognito-userpool](09-cognito-userpool) | User Pool, App Client, Hosted UI Domain |
