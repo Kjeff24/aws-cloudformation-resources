@@ -86,3 +86,11 @@ Outputs:
   UserPoolArn:
     Description: ARN of the Cognito User Pool.
     Value: !GetAtt UserPool.Arn
+  UserPoolClientId:
+    Description: ID of the Cognito User Pool app client.
+    Value: !Ref UserPoolClient
+    Export:
+      Name: !Sub '${AWS::StackName}-UserPoolClientId'
+  HostedUiLoginUrl:
+    Description: Hosted UI login URL for the User Pool.
+    Value: !Sub 'https://${DomainPrefix}-${EnvironmentName}.auth.${AWS::Region}.amazoncognito.com/login?client_id=${UserPoolClient}&response_type=code&scope=email+openid+profile&redirect_uri=${CallbackUrl}'
