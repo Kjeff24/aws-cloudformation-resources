@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: IAM roles and policies demonstrating least-privilege access patterns.
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - test
+      - prod
+    Description: Deployment environment name.
+  S3BucketArn:
+    Type: String
+    Description: ARN of the S3 bucket the policies will grant access to.
+
+Resources:
+  S3ReadPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: !Sub '${EnvironmentName}-s3-read-policy'
+      Description: Allows read-only access to a specific S3 bucket.
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowS3ReadAccess
+            Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:ListBucket
+            Resource:
+              - !Ref S3BucketArn
+              - !Sub '${S3BucketArn}/*'
+
+Outputs:
+  S3ReadPolicyArn:
+    Description: ARN of the S3 read managed policy.
+    Value: !Ref S3ReadPolicy
+    Export:
+      Name: !Sub '${AWS::StackName}-S3ReadPolicyArn'
