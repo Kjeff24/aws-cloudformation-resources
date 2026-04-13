@@ -50,6 +50,30 @@ Resources:
         - Key: Environment
           Value: !Ref EnvironmentName
 
+  EC2S3Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${EnvironmentName}-ec2-s3-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Ref S3ReadPolicy
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: !Sub '${EnvironmentName}-ec2-s3-instance-profile'
+      Roles:
+        - !Ref EC2S3Role
+
 Outputs:
   S3ReadPolicyArn:
     Description: ARN of the S3 read managed policy.
