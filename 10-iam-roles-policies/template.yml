@@ -32,6 +32,24 @@ Resources:
               - !Ref S3BucketArn
               - !Sub '${S3BucketArn}/*'
 
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${EnvironmentName}-lambda-s3-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+        - !Ref S3ReadPolicy
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
 Outputs:
   S3ReadPolicyArn:
     Description: ARN of the S3 read managed policy.
