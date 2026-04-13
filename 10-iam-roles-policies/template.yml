@@ -80,3 +80,18 @@ Outputs:
     Value: !Ref S3ReadPolicy
     Export:
       Name: !Sub '${AWS::StackName}-S3ReadPolicyArn'
+  LambdaExecutionRoleArn:
+    Description: ARN of the Lambda execution role.
+    Value: !GetAtt LambdaExecutionRole.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-LambdaExecutionRoleArn'
+  EC2S3RoleArn:
+    Description: ARN of the EC2 IAM role.
+    Value: !GetAtt EC2S3Role.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-EC2S3RoleArn'
+  EC2InstanceProfileName:
+    Description: Name of the EC2 instance profile.
+    Value: !Ref EC2InstanceProfile
+    Export:
+      Name: !Sub '${AWS::StackName}-EC2InstanceProfileName'
