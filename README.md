@@ -158,3 +158,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [07-cloudfront-s3](07-cloudfront-s3) | S3 Bucket, Bucket Policy, CloudFront Distribution, Origin Access Control |
 | [08-rds-aurora](08-rds-aurora) | Aurora Cluster, DB Instance, Subnet Group, Parameter Group |
 | [09-cognito-userpool](09-cognito-userpool) | User Pool, App Client, Hosted UI Domain |
+| [10-iam-roles-policies](10-iam-roles-policies) | Managed Policy, Lambda Role, EC2 Role, Instance Profile |
