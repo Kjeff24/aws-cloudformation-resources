@@ -90,6 +90,42 @@ Resources:
         - Key: Environment
           Value: !Ref EnvironmentName
 
+  StateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: !Sub '${EnvironmentName}-order-workflow'
+      StateMachineType: STANDARD
+      RoleArn: !GetAtt StateMachineRole.Arn
+      Definition:
+        Comment: Validates and processes an order through two Lambda steps.
+        StartAt: ValidateOrder
+        States:
+          ValidateOrder:
+            Type: Task
+            Resource: !GetAtt ValidateFunction.Arn
+            Next: ProcessOrder
+            Catch:
+              - ErrorEquals:
+                  - States.ALL
+                Next: OrderFailed
+          ProcessOrder:
+            Type: Task
+            Resource: !GetAtt ProcessFunction.Arn
+            Next: OrderSucceeded
+            Catch:
+              - ErrorEquals:
+                  - States.ALL
+                Next: OrderFailed
+          OrderSucceeded:
+            Type: Succeed
+          OrderFailed:
+            Type: Fail
+            Error: OrderProcessingError
+            Cause: An error occurred during order processing.
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
 Outputs:
   LambdaExecutionRoleArn:
     Description: ARN of the Lambda execution role.
