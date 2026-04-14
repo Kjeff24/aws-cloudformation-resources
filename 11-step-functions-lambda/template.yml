@@ -130,3 +130,17 @@ Outputs:
   LambdaExecutionRoleArn:
     Description: ARN of the Lambda execution role.
     Value: !GetAtt LambdaExecutionRole.Arn
+  ValidateFunctionArn:
+    Description: ARN of the validate Lambda function.
+    Value: !GetAtt ValidateFunction.Arn
+  ProcessFunctionArn:
+    Description: ARN of the process Lambda function.
+    Value: !GetAtt ProcessFunction.Arn
+  StateMachineArn:
+    Description: ARN of the Step Functions state machine.
+    Value: !Ref StateMachine
+    Export:
+      Name: !Sub '${AWS::StackName}-StateMachineArn'
+  StateMachineName:
+    Description: Name of the Step Functions state machine.
+    Value: !GetAtt StateMachine.Name
