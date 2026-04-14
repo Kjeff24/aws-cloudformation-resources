@@ -159,3 +159,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [08-rds-aurora](08-rds-aurora) | Aurora Cluster, DB Instance, Subnet Group, Parameter Group |
 | [09-cognito-userpool](09-cognito-userpool) | User Pool, App Client, Hosted UI Domain |
 | [10-iam-roles-policies](10-iam-roles-policies) | Managed Policy, Lambda Role, EC2 Role, Instance Profile |
+| [11-step-functions-lambda](11-step-functions-lambda) | State Machine, Lambda Functions, IAM Roles |
