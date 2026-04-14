@@ -29,6 +29,42 @@ Resources:
         - Key: Environment
           Value: !Ref EnvironmentName
 
+  ValidateFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${EnvironmentName}-sfn-validate'
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Code:
+        ZipFile: |
+          import json
+          def handler(event, context):
+              print("Validating:", json.dumps(event))
+              if not event.get("orderId"):
+                  raise ValueError("Missing orderId")
+              return {**event, "validated": True}
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  ProcessFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${EnvironmentName}-sfn-process'
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Code:
+        ZipFile: |
+          import json
+          def handler(event, context):
+              print("Processing:", json.dumps(event))
+              return {**event, "processed": True, "status": "complete"}
+      Tags:
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
 Outputs:
   LambdaExecutionRoleArn:
     Description: ARN of the Lambda execution role.
