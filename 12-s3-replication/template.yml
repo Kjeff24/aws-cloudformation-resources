@@ -44,6 +44,17 @@ Resources:
         RestrictPublicBuckets: false
       VersioningConfiguration:
         Status: Enabled
+      ReplicationConfiguration:
+        Role: !GetAtt S3ReplicationRole.Arn
+        Rules:
+          - Status: Enabled
+            Priority: 1
+            Filter:
+              Prefix: ''
+            DeleteMarkerReplication:
+              Status: Enabled
+            Destination:
+              Bucket: !Sub 'arn:aws:s3:::${BackupBucket}'
 
   BackupPrimaryBucket:
     Type: AWS::S3::Bucket
