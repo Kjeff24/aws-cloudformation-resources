@@ -44,3 +44,16 @@ Resources:
         RestrictPublicBuckets: false
       VersioningConfiguration:
         Status: Enabled
+
+  BackupPrimaryBucket:
+    Type: AWS::S3::Bucket
+    Condition: IsBackupRegion
+    Properties:
+      BucketName: !Ref BackupBucket
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      VersioningConfiguration:
+        Status: Enabled
