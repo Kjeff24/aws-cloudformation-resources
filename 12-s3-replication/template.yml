@@ -30,3 +30,17 @@ Parameters:
 Conditions:
   IsPrimaryRegion: !Equals [!Ref AWS::Region, !Ref PrimaryRegion]
   IsBackupRegion: !Equals [!Ref AWS::Region, !Ref BackupRegion]
+
+Resources:
+  PrimaryBucketResource:
+    Type: AWS::S3::Bucket
+    Condition: IsPrimaryRegion
+    Properties:
+      BucketName: !Ref PrimaryBucket
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      VersioningConfiguration:
+        Status: Enabled
