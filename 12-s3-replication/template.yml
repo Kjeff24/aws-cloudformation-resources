@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: S3 bucket creation and cross-region replication for disaster recovery.
+
+Parameters:
+  PrimaryBucket:
+    Type: String
+    Default: photo-blog-app-primary-bucket-24
+    Description: Primary bucket name.
+  BackupBucket:
+    Type: String
+    Default: photo-blog-app-backup-bucket-24
+    Description: Backup bucket name.
+  PrimaryStagingBucket:
+    Type: String
+    Default: photo-blog-app-primary-staging-bucket-24
+    Description: Primary staging bucket name.
+  BackupStagingBucket:
+    Type: String
+    Default: photo-blog-app-backup-staging-bucket-24
+    Description: Backup staging bucket name.
+  PrimaryRegion:
+    Type: String
+    Default: eu-central-1
+    Description: Primary region for disaster recovery.
+  BackupRegion:
+    Type: String
+    Default: eu-west-1
+    Description: Backup region for disaster recovery.
