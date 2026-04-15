@@ -26,3 +26,7 @@ Parameters:
     Type: String
     Default: eu-west-1
     Description: Backup region for disaster recovery.
+
+Conditions:
+  IsPrimaryRegion: !Equals [!Ref AWS::Region, !Ref PrimaryRegion]
+  IsBackupRegion: !Equals [!Ref AWS::Region, !Ref BackupRegion]
