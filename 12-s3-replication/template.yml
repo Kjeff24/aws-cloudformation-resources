@@ -124,3 +124,35 @@ Resources:
                   - s3:ObjectOwnerOverrideToBucketOwner
                 Resource:
                   - !Sub 'arn:aws:s3:::${BackupBucket}/*'
+
+  PrimaryBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Condition: IsPrimaryRegion
+    Properties:
+      Bucket: !Ref PrimaryBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action:
+              - s3:PutObject
+              - s3:DeleteObject
+              - s3:GetObject
+            Resource: !Sub 'arn:aws:s3:::${PrimaryBucket}/*'
+
+  BackupPrimaryBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Condition: IsBackupRegion
+    Properties:
+      Bucket: !Ref BackupBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action:
+              - s3:PutObject
+              - s3:DeleteObject
+              - s3:GetObject
+            Resource: !Sub 'arn:aws:s3:::${BackupBucket}/*'
