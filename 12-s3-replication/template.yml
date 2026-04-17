@@ -129,7 +129,7 @@ Resources:
     Type: AWS::S3::BucketPolicy
     Condition: IsPrimaryRegion
     Properties:
-      Bucket: !Ref PrimaryBucket
+      Bucket: !Ref PrimaryBucketResource
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -145,7 +145,7 @@ Resources:
     Type: AWS::S3::BucketPolicy
     Condition: IsBackupRegion
     Properties:
-      Bucket: !Ref BackupBucket
+      Bucket: !Ref BackupPrimaryBucket
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -161,7 +161,7 @@ Resources:
     Type: AWS::S3::BucketPolicy
     Condition: IsPrimaryRegion
     Properties:
-      Bucket: !Ref PrimaryStagingBucket
+      Bucket: !Ref PrimaryStagingBucketResource
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -177,7 +177,7 @@ Resources:
     Type: AWS::S3::BucketPolicy
     Condition: IsBackupRegion
     Properties:
-      Bucket: !Ref BackupStagingBucket
+      Bucket: !Ref BackupStagingBucketResource
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
