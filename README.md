@@ -160,3 +160,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [09-cognito-userpool](09-cognito-userpool) | User Pool, App Client, Hosted UI Domain |
 | [10-iam-roles-policies](10-iam-roles-policies) | Managed Policy, Lambda Role, EC2 Role, Instance Profile |
 | [11-step-functions-lambda](11-step-functions-lambda) | State Machine, Lambda Functions, IAM Roles |
+| [12-s3-replication](12-s3-replication) | S3 Buckets, Cross-Region Replication, Replication IAM Role, Bucket Policies |
