@@ -80,3 +80,11 @@ Resources:
                 Resource:
                   - !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${DynamoDBGlobalTable}
                   - !Sub arn:aws:dynamodb:${BackupRegion}:${AWS::AccountId}:table/${DynamoDBGlobalTable}
+
+Outputs:
+  GlobalTableName:
+    Description: Name of the DynamoDB global table.
+    Value: !Ref GlobalDynamoDBTable
+  BackupRegionName:
+    Description: Backup region configured for replication.
+    Value: !Ref BackupRegion
