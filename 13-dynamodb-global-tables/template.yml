@@ -1,0 +1,12 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: DynamoDB global table with cross-region replication.
+
+Parameters:
+  DynamoDBGlobalTable:
+    Type: String
+    Default: dynamodb-global-table
+    Description: DynamoDB global table name.
+  BackupRegion:
+    Type: String
+    Default: eu-west-1
+    Description: Backup region for disaster recovery.
