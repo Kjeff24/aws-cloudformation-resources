@@ -162,3 +162,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [11-step-functions-lambda](11-step-functions-lambda) | State Machine, Lambda Functions, IAM Roles |
 | [12-s3-replication](12-s3-replication) | S3 Buckets, Cross-Region Replication, Replication IAM Role, Bucket Policies |
 | [13-dynamodb-global-tables](13-dynamodb-global-tables) | DynamoDB Global Table, Cross-Region Replication, IAM Role, Global Secondary Indexes |
+| [14-acm-route53-certificate](14-acm-route53-certificate) | ACM Certificate, Route 53 DNS Validation, Subject Alternative Names |
