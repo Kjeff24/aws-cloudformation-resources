@@ -35,3 +35,23 @@ Parameters:
       - 'true'
       - 'false'
     Description: Whether to create a NAT gateway for private subnet egress.
+
+Conditions:
+  UseNatGateway: !Equals [!Ref EnableNatGateway, 'true']
+
+Resources:
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCidr
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+
+  VPCGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
