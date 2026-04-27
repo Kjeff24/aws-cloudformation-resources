@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: ACM Certificate for your domain with DNS validation in Route 53
+
+Parameters:
+  DomainName:
+    Type: String
+    Description: Primary domain name for the ACM certificate (e.g., photoblog.com)
+  HostedZoneId:
+    Type: String
+    Description: The Route 53 Hosted Zone ID for photoblog.com
+  AdditionalDomainNames:
+    Type: CommaDelimitedList
+    Default: ''
+    Description: Optional SANs for subdomains and deeper wildcard levels (e.g., *.photoblog.com,*.api.photoblog.com,*.internal.api.photoblog.com)
+
+Conditions:
+  HasAdditionalDomainNames: !Not [!Equals [!Join ['', !Ref AdditionalDomainNames], '']]
+
+Resources:
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      SubjectAlternativeNames: !If [HasAdditionalDomainNames, !Ref AdditionalDomainNames, !Ref AWS::NoValue]
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+
+Outputs:
+  CertificateArn:
+    Description: ARN of the ACM certificate
+    Value: !Ref Certificate
