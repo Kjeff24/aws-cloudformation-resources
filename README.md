@@ -163,3 +163,4 @@ aws cloudformation wait stack-delete-complete --stack-name <stack-name>
 | [12-s3-replication](12-s3-replication) | S3 Buckets, Cross-Region Replication, Replication IAM Role, Bucket Policies |
 | [13-dynamodb-global-tables](13-dynamodb-global-tables) | DynamoDB Global Table, Cross-Region Replication, IAM Role, Global Secondary Indexes |
 | [14-acm-route53-certificate](14-acm-route53-certificate) | ACM Certificate, Route 53 DNS Validation, Subject Alternative Names |
+| [15-vpc-subnets-route-tables-igw-nat](15-vpc-subnets-route-tables-igw-nat) | VPC, Public/Private Subnets, Route Tables, Internet Gateway, Optional NAT Gateway |
